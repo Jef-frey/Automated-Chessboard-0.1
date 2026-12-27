@@ -36,7 +36,7 @@ Output voltage ripple is calculated to be 72.5mV<br />
 ## Control Module
 CH340N is used for USB-to-UART communication since I have already used CH340X in my calculatorkeypad projects before. In case there is any issue with this part of the circuit, header pins will be added to use USB-to-UART cable directly and also for testing.<br/>
 PIC16F15344 is used for MCU since I have already used it in previous projects, but the final project would need 8 GPIO pins just for the PCB coils, so a MCU with more GPIO pins may be selected later.<br/>
-MC14514BDWR2G is the 4-to-16 mux used.<br/>
+MC14514BDWR2G is the 4-to-16 decoder used.<br/>
 ULN2083A are the switches used for the PCB coils, there are free wheeling diodes inside and this project will test if a snubber circuit is needed.<br/>
 In the final project the number of ICs will greatly increase and may require power than an USB can provide.
 
