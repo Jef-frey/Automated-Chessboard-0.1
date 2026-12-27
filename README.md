@@ -1,7 +1,7 @@
 # Automated-Chessboard-0.1
 ## Introduction
 The goal of this project is to build a functional prototype for an automated chessboard that uses PCB coil to move a piece of magnet around, the prototype will contain 4 x 4 coils. Final design will have 16 x 16 coils.  
-<img width="899" height="352" alt="image" src="https://github.com/user-attachments/assets/6774359b-bb29-4cbb-a072-748f7c3d7a56" />
+<img width="895" height="350" alt="image" src="https://github.com/user-attachments/assets/5a43bcea-5eac-47cc-8d22-7595ca961399" />
 
 ## Specifications
 1. USB A input will be used
@@ -15,8 +15,6 @@ The goal of this project is to build a functional prototype for an automated che
    - USB is too complex for the task needed
 4. 2 PCB boards will be used
    - PCB coils need 8 layers, but it's too expensive and unnecessary for the rest of the design, the rest needs no more than 4 layers.
-5. (Optional) Customizable PCB coils voltage
-   - controller will control the voltage of PCB coils, this will likely never be added
      
 ## Background
 A prototype of 8 layers 4x4 PCB coils board have been made, parameters for the PCB coils will be taken from that board.
@@ -39,8 +37,8 @@ PIC16F15344 is used for MCU since I have already used it in previous projects, b
 MC14514BDWR2G is the 4-to-16 decoder used.<br/>
 ULN2083A are the switches used for the PCB coils, there are free wheeling diodes inside and this project will test if a snubber circuit is needed.<br/>
 In the final project the number of ICs will greatly increase and may require power than an USB can provide.
-
+<img width="1003" height="832" alt="image" src="https://github.com/user-attachments/assets/8a2290fa-dfb2-42c2-b5bb-53d4000fafcd" />
 
 ## Reference
-[1] https://www.lcsc.com/datasheet/C27917.pdf
+[1] https://www.lcsc.com/datasheet/C27917.pdf<br/>
 [2] https://www.ti.com/lit/an/slva157/slva157.pdf
