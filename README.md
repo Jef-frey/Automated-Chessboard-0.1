@@ -16,54 +16,31 @@ The goal of this project is to build a functional prototype for an automated che
 4. 2 PCB boards will be used
    - PCB coils need 8 layers, but it's too expensive and unnecessary for the rest of the design, the rest needs no more than 4 layers.
 5. (Optional) Customizable PCB coils voltage
-   - controller will control the voltage of PCB coils, but for this prototype the voltage will be set to 6V 
+   - controller will control the voltage of PCB coils, this will likely never be added
+     
+## Background
+A prototype of 8 layers 4x4 PCB coils board have been made, parameters for the PCB coils will be taken from that board.
 
 ## Power module
 A buck converter circuit will be used to convert 12V to 6V<br/>
-Maximum current draw is expected to be 300mA<br/>
+Maximum current draw for the PCB coils is expected to be 300mA<br/>
 Current ripple is set to be 60mA<br/>
 Peak current is 360mA<br/><br/>
 
 RT8110BGJ8 selected as power IC<br/>
-Parameters:
-- supports an input voltage of 10V to 28V
-- switching frequency of 400kHz
 Components will be selected based on values listed in [1] <br/>
 
-DMN3061SVTQ selected as nMOS switches<br /> 
-Parameters:
-- V<sub>DS</sub> = 30V
-- Q = 3.5nC when V<sub>GS</sub> = 4.5V
-- R<sub>DS</sub>(ON) = 41mΩ to 100mΩ
+Output voltage ripple is calculated to be 72.5mV<br />
+<img width="1111" height="650" alt="image" src="https://github.com/user-attachments/assets/6cbf14ad-4ce2-465d-b3ed-93178c70fcb0" />
 
-SMDRI127-101MT selected as inductor <br />
-Parameters:
-- inductance = 100uH
-- Current Rating = 1.7A
-- Saturation Current = 3.5A	
-- DCR = 220mΩ
+## Control Module
+CH340N is used for USB-to-UART communication since I have already used CH340X in my calculatorkeypad projects before. In case there is any issue with this part of the circuit, header pins will be added to use USB-to-UART cable directly and also for testing.<br/>
+PIC16F15344 is used for MCU since I have already used it in previous projects, but the final project would need 8 GPIO pins just for the PCB coils, so a MCU with more GPIO pins may be selected later.<br/>
+MC14514BDWR2G is the 4-to-16 mux used.<br/>
+ULN2083A are the switches used for the PCB coils, there are free wheeling diodes inside and this project will test if a snubber circuit is needed.<br/>
+In the final project the number of ICs will greatly increase and may require power than an USB can provide.
 
-0805B274K500NT selected as output capacitor <br />
-Parameters:
-- capacitance = 270nF
-- voltage rating = 50V
-- DF = 0.035
-
-Voltage ripple is calculated to be 72.5mV<br />
-
-CUS10S30,H3F selected as bootstrapping diode<br/>
-Parameters:
-- DC reverse voltage = 20V
-- Forward voltage = 230mV@100mA
-- I<sub>FSM</sub> = 5A
-
-0805B123K500CT selected as bootstrapping capacitor
-Parameters:
-- Capacitance = 12nF
-- Voltage rating = 50V
-
-## Background
-A prototype of 8 layers 4x4 PCB coils board have been made, parameters for the PCB coils will be taken from that board.
 
 ## Reference
 [1] https://www.lcsc.com/datasheet/C27917.pdf
+[2] https://www.ti.com/lit/an/slva157/slva157.pdf
