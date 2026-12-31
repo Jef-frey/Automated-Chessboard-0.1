@@ -36,6 +36,11 @@ PC will transmit signal to device using USB port, then a USB-to-UART IC will com
 In the final project the number of ICs will greatly increase and may require power than an USB can provide.
 <img width="1003" height="832" alt="image" src="https://github.com/user-attachments/assets/8a2290fa-dfb2-42c2-b5bb-53d4000fafcd" />
 
+## Test Plan
+1. Power output of the power module will be measured with a test pad, output is expected to be between 5V to 7V
+2. USB-to-UART communication will be tested by sending 'Hello World' to MCU and having the MCU echo the string back, a 3 pin connector will also be added to read the UART messages if debugging is needed
+3. A piece of magnet will be placed at the corner of the PCB coil board, MCU will then control it to traverse through all cells on the board.
+
 ## Reference
 [1] https://www.lcsc.com/datasheet/C27917.pdf<br/>
 [2] https://www.ti.com/lit/an/slva157/slva157.pdf
